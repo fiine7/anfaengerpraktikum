@@ -50,19 +50,12 @@ compareConditions <- function(data, cond1, cond2, label) {
     group_by(.data[[cond1]]) %>%
     mutate(percentage = n / sum(n) * 100) %>%
     filter(.data[[cond2]] == label) %>%
+    filter(.data[[cond1]] == levels(data[[cond1]])[1]) %>%
     rename(
       FirstCondition = all_of(cond1),
       SecondCondition = all_of(cond2)
     )
 }
-
-conditions <- c(
-  "ADHD",
-  "Autism",
-  "LearningDisability",
-  "IntellectualDisability",
-  "DevelopmentalDelay"
-)
 
 compareADHDandLD <- disorderData %>% compareConditions("ADHD",
                                                        "LearningDisability",
@@ -81,16 +74,6 @@ compareADHDandDD <- disorderData %>% compareConditions("ADHD",
                                                        "Developmental Delay")
 
 completeADHDComparisons <- compareADHDandLD %>% bind_rows(compareADHDandAutism, compareADHDandID, compareADHDandDD)
-
-completeADHDComparisons %>% ggplot(aes(x=FirstCondition, y=percentage)) +
-  geom_col(fill = "#DD6C97") +
-  labs(
-    x = "Children with ADHD",
-    y = "Percentage",
-    title = "Prevalence of different conditions among children with ADHD"
-  ) +
-  facet_wrap(~SecondCondition) +
-  theme_minimal()
 
 compareAutismandLD <- disorderData %>% compareConditions("Autism",
                                                        "LearningDisability",
@@ -112,15 +95,6 @@ completeAutismComparisons <- compareAutismandLD %>% bind_rows(compareAutismandAD
                                                               compareAutismandID,
                                                               compareAutismandDD)
 
-completeAutismComparisons %>% ggplot(aes(x=FirstCondition, y=percentage)) +
-  geom_col(fill = "#19A6B6") +
-  labs(
-    x = "Children with Autism",
-    y = "Percentage",
-    title = "Prevalence of different conditions among children with Autism"
-  ) +
-  facet_wrap(~SecondCondition) +
-  theme_minimal()
 
 compareLDandAutism <- disorderData %>% compareConditions("LearningDisability",
                                                          "Autism",
@@ -142,12 +116,78 @@ completeLDComparisons <- compareLDandAutism %>% bind_rows(compareLDandADHD,
                                                               compareLDandID,
                                                               compareLDandDD)
 
-completeLDComparisons %>% ggplot(aes(x=FirstCondition, y=percentage)) +
-  geom_col(fill = "#98DCFE") +
-  labs(
-    x = "Children with Learning Disabilities",
-    y = "Percentage",
-    title = "Prevalence of different conditions among children with Learning Disabilities"
+
+compareDDandLD <- disorderData %>% compareConditions("DevelopmentalDelay",
+                                                         "LearningDisability",
+                                                         "Learning Disability")
+
+compareDDandADHD <- disorderData %>% compareConditions("DevelopmentalDelay",
+                                                           "ADHD",
+                                                           "ADHD")
+
+compareDDandID <- disorderData %>% compareConditions("DevelopmentalDelay",
+                                                         "IntellectualDisability",
+                                                         "Intellectual Disability")
+
+compareDDandAutism <- disorderData %>% compareConditions("DevelopmentalDelay",
+                                                         "Autism",
+                                                         "Autism")
+
+completeDDComparisons <- compareDDandAutism %>% bind_rows(compareDDandID,
+                                                              compareDDandADHD,
+                                                              compareDDandLD)
+
+
+
+compareIDandLD <- disorderData %>% compareConditions("IntellectualDisability",
+                                                     "LearningDisability",
+                                                     "Learning Disability")
+
+compareIDandADHD <- disorderData %>% compareConditions("IntellectualDisability",
+                                                       "ADHD",
+                                                       "ADHD")
+
+compareIDandDD <- disorderData %>% compareConditions("IntellectualDisability",
+                                                     "DevelopmentalDelay",
+                                                     "Developmental Delay")
+
+compareIDandAutism <- disorderData %>% compareConditions("IntellectualDisability",
+                                                         "Autism",
+                                                         "Autism")
+
+completeIDComparisons <- compareIDandAutism %>% bind_rows(compareIDandDD,
+                                                          compareIDandADHD,
+                                                          compareIDandLD)
+
+allComparisons <- completeADHDComparisons %>% bind_rows(completeDDComparisons,
+                                                        completeIDComparisons,
+                                                        completeAutismComparisons,
+                                                        completeLDComparisons,
+                                                        )
+
+heatmap <- allComparisons %>% ggplot(aes(x = FirstCondition, y = SecondCondition, fill = percentage)) +
+  geom_tile(
+    width = 0.9,
+    height = 0.9,
   ) +
-  facet_wrap(~SecondCondition) +
-  theme_minimal()
+  scale_fill_gradient(
+    low = "#FCE4EC",
+    high = "#AD1457"
+  ) +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 10),
+    axis.text.y = element_text(size = 10),
+    title = element_text(size = 9)
+  ) +
+  labs(
+    title = "Prevalence of different conditions\n in children",
+    x = "",
+    y = "",
+    dictionary = "Percentage"
+  ) +
+  coord_fixed() +
+  geom_text(mapping = aes(label = round(percentage))) 
+ 
+  
+heatmap
