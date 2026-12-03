@@ -1,3 +1,5 @@
+
+
 # Question 2:
 # Which disorders frequently occur together, such as ADHD and learning disabilities?
 
@@ -6,43 +8,43 @@ library(ggplot2)
 library(dplyr)
 library(purrr)
 
-disorderData <- data.frame(
-  "everADHD" = child24$ADHDEV_C,
-  "currentlyADHD" = child24$ADHDNW_C,
-  "everIntDisab" = child24$IDEV1_C,
-  "currentlyIntDisab" = child24$IDNW1_C,
-  "everAutism" = child24$ASDEV_C,
-  "currentlyAutism" = child24$ASDNW_C,
-  "everDevDelay" = child24$DDEV_C,
-  "currentlyDevDelay" = child24$DDNW_C,
-  "everLearningDisab" = child24$LDEV_C,
-  "currentlyLearningDisab" = child24$LDNW_C
+disorder_data <- data.frame(
+  "ever_adhd" = child24$ADHDEV_C,
+  "currently_adhd" = child24$ADHDNW_C,
+  "ever_int_disab" = child24$IDEV1_C,
+  "currently_int_disab" = child24$IDNW1_C,
+  "ever_autism" = child24$ASDEV_C,
+  "currently_autism" = child24$ASDNW_C,
+  "ever_dev_delay" = child24$DDEV_C,
+  "currently_dev_delay" = child24$DDNW_C,
+  "ever_learning_disab" = child24$LDEV_C,
+  "currently_learning_disab" = child24$LDNW_C
 )
 
-disorderData <- disorderData %>% mutate(
-  ADHD = factor(everADHD,
+disorder_data <- disorder_data %>% mutate(
+  adhd = factor(ever_adhd,
                 levels = c(1, 2),
-                labels = c("ADHD", "No ADHD")
-                ),
-  LearningDisability = factor(everLearningDisab,
-                         levels = c(1, 2),
-                         labels = c("Learning Disability", "No Learning Disability")
-                         ),
-  Autism = factor(everAutism,
+                labels = c("ADHS", "Keine ADHS")
+  ),
+  learning_disability = factor(ever_learning_disab,
+                               levels = c(1, 2),
+                               labels = c("Lernbehinderung", "Keine Lernbehinderung")
+  ),
+  autism = factor(ever_autism,
                   levels = c(1, 2),
-                  labels = c("Autism", "No Autism")
-                  ),
-  IntellectualDisability = factor(everIntDisab,
-                                  levels = c(1, 2),
-                                  labels = c("Intellectual Disability", "No Intellectual Disability")
-                                  ),
-  DevelopmentalDelay = factor(everDevDelay,
-                              levels = c(1, 2),
-                              labels = c("Developmental Delay", "No Developmental Delay")
-                              )
+                  labels = c("Autismus", "Kein Autismus")
+  ),
+  intellectual_disability = factor(ever_int_disab,
+                                   levels = c(1, 2),
+                                   labels = c("Geistige Behinderung", "Keine geistige Behinderung")
+  ),
+  developmental_delay = factor(ever_dev_delay,
+                               levels = c(1, 2),
+                               labels = c("Entwicklungsverzögerung", "Keine Entwicklungsverzögerung")
+  )
 )
 
-compareConditions <- function(data, cond1, cond2, label) {
+compare_conditions <- function(data, cond1, cond2, label) {
   data %>%
     filter(!is.na(.data[[cond1]]), !is.na(.data[[cond2]])) %>%
     group_by(.data[[cond1]], .data[[cond2]]) %>%
@@ -52,142 +54,157 @@ compareConditions <- function(data, cond1, cond2, label) {
     filter(.data[[cond2]] == label) %>%
     filter(.data[[cond1]] == levels(data[[cond1]])[1]) %>%
     rename(
-      FirstCondition = all_of(cond1),
-      SecondCondition = all_of(cond2)
+      first_condition = all_of(cond1),
+      second_condition = all_of(cond2)
     )
 }
 
-compareADHDandLD <- disorderData %>% compareConditions("ADHD",
-                                                       "LearningDisability",
-                                                       "Learning Disability")
+compare_adhd_and_ld <- disorder_data %>% compare_conditions("adhd",
+                                                            "learning_disability",
+                                                            "Lernbehinderung")
 
-compareADHDandAutism <- disorderData %>% compareConditions("ADHD",
-                                                           "Autism",
-                                                           "Autism")
+compare_adhd_and_autism <- disorder_data %>% compare_conditions("adhd",
+                                                                "autism",
+                                                                "Autismus")
 
-compareADHDandID <- disorderData %>% compareConditions("ADHD",
-                                                       "IntellectualDisability",
-                                                       "Intellectual Disability")
+compare_adhd_and_id <- disorder_data %>% compare_conditions("adhd",
+                                                            "intellectual_disability",
+                                                            "Geistige Behinderung")
 
-compareADHDandDD <- disorderData %>% compareConditions("ADHD",
-                                                       "DevelopmentalDelay",
-                                                       "Developmental Delay")
+compare_adhd_and_dd <- disorder_data %>% compare_conditions("adhd",
+                                                            "developmental_delay",
+                                                            "Entwicklungsverzögerung")
 
-completeADHDComparisons <- compareADHDandLD %>% bind_rows(compareADHDandAutism, compareADHDandID, compareADHDandDD)
+complete_adhd_comparisons <- compare_adhd_and_ld %>% bind_rows(compare_adhd_and_autism, compare_adhd_and_id, compare_adhd_and_dd)
 
-compareAutismandLD <- disorderData %>% compareConditions("Autism",
-                                                       "LearningDisability",
-                                                       "Learning Disability")
+compare_autism_and_ld <- disorder_data %>% compare_conditions("autism",
+                                                              "learning_disability",
+                                                              "Lernbehinderung")
 
-compareAutismandADHD <- disorderData %>% compareConditions("Autism",
-                                                           "ADHD",
-                                                           "ADHD")
+compare_autism_and_adhd <- disorder_data %>% compare_conditions("autism",
+                                                                "adhd",
+                                                                "ADHS")
 
-compareAutismandID <- disorderData %>% compareConditions("Autism",
-                                                       "IntellectualDisability",
-                                                       "Intellectual Disability")
+compare_autism_and_id <- disorder_data %>% compare_conditions("autism",
+                                                              "intellectual_disability",
+                                                              "Geistige Behinderung")
 
-compareAutismandDD <- disorderData %>% compareConditions("Autism",
-                                                       "DevelopmentalDelay",
-                                                       "Developmental Delay")
+compare_autism_and_dd <- disorder_data %>% compare_conditions("autism",
+                                                              "developmental_delay",
+                                                              "Entwicklungsverzögerung")
 
-completeAutismComparisons <- compareAutismandLD %>% bind_rows(compareAutismandADHD,
-                                                              compareAutismandID,
-                                                              compareAutismandDD)
-
-
-compareLDandAutism <- disorderData %>% compareConditions("LearningDisability",
-                                                         "Autism",
-                                                         "Autism")
-
-compareLDandADHD <- disorderData %>% compareConditions("LearningDisability",
-                                                           "ADHD",
-                                                           "ADHD")
-
-compareLDandID <- disorderData %>% compareConditions("LearningDisability",
-                                                         "IntellectualDisability",
-                                                         "Intellectual Disability")
-
-compareLDandDD <- disorderData %>% compareConditions("LearningDisability",
-                                                         "DevelopmentalDelay",
-                                                         "Developmental Delay")
-
-completeLDComparisons <- compareLDandAutism %>% bind_rows(compareLDandADHD,
-                                                              compareLDandID,
-                                                              compareLDandDD)
+complete_autism_comparisons <- compare_autism_and_ld %>% bind_rows(compare_autism_and_adhd,
+                                                                   compare_autism_and_id,
+                                                                   compare_autism_and_dd)
 
 
-compareDDandLD <- disorderData %>% compareConditions("DevelopmentalDelay",
-                                                         "LearningDisability",
-                                                         "Learning Disability")
+compare_ld_and_autism <- disorder_data %>% compare_conditions("learning_disability",
+                                                              "autism",
+                                                              "Autismus")
 
-compareDDandADHD <- disorderData %>% compareConditions("DevelopmentalDelay",
-                                                           "ADHD",
-                                                           "ADHD")
+compare_ld_and_adhd <- disorder_data %>% compare_conditions("learning_disability",
+                                                            "adhd",
+                                                            "ADHS")
 
-compareDDandID <- disorderData %>% compareConditions("DevelopmentalDelay",
-                                                         "IntellectualDisability",
-                                                         "Intellectual Disability")
+compare_ld_and_id <- disorder_data %>% compare_conditions("learning_disability",
+                                                          "intellectual_disability",
+                                                          "Geistige Behinderung")
 
-compareDDandAutism <- disorderData %>% compareConditions("DevelopmentalDelay",
-                                                         "Autism",
-                                                         "Autism")
+compare_ld_and_dd <- disorder_data %>% compare_conditions("learning_disability",
+                                                          "developmental_delay",
+                                                          "Entwicklungsverzögerung")
 
-completeDDComparisons <- compareDDandAutism %>% bind_rows(compareDDandID,
-                                                              compareDDandADHD,
-                                                              compareDDandLD)
+complete_ld_comparisons <- compare_ld_and_autism %>% bind_rows(compare_ld_and_adhd,
+                                                               compare_ld_and_id,
+                                                               compare_ld_and_dd)
+
+
+compare_dd_and_ld <- disorder_data %>% compare_conditions("developmental_delay",
+                                                          "learning_disability",
+                                                          "Lernbehinderung")
+
+compare_dd_and_adhd <- disorder_data %>% compare_conditions("developmental_delay",
+                                                            "adhd",
+                                                            "ADHS")
+
+compare_dd_and_id <- disorder_data %>% compare_conditions("developmental_delay",
+                                                          "intellectual_disability",
+                                                          "Geistige Behinderung")
+
+compare_dd_and_autism <- disorder_data %>% compare_conditions("developmental_delay",
+                                                              "autism",
+                                                              "Autismus")
+
+complete_dd_comparisons <- compare_dd_and_autism %>% bind_rows(compare_dd_and_id,
+                                                               compare_dd_and_adhd,
+                                                               compare_dd_and_ld)
 
 
 
-compareIDandLD <- disorderData %>% compareConditions("IntellectualDisability",
-                                                     "LearningDisability",
-                                                     "Learning Disability")
+compare_id_and_ld <- disorder_data %>% compare_conditions("intellectual_disability",
+                                                          "learning_disability",
+                                                          "Lernbehinderung")
 
-compareIDandADHD <- disorderData %>% compareConditions("IntellectualDisability",
-                                                       "ADHD",
-                                                       "ADHD")
+compare_id_and_adhd <- disorder_data %>% compare_conditions("intellectual_disability",
+                                                            "adhd",
+                                                            "ADHS")
 
-compareIDandDD <- disorderData %>% compareConditions("IntellectualDisability",
-                                                     "DevelopmentalDelay",
-                                                     "Developmental Delay")
+compare_id_and_dd <- disorder_data %>% compare_conditions("intellectual_disability",
+                                                          "developmental_delay",
+                                                          "Entwicklungsverzögerung")
 
-compareIDandAutism <- disorderData %>% compareConditions("IntellectualDisability",
-                                                         "Autism",
-                                                         "Autism")
+compare_id_and_autism <- disorder_data %>% compare_conditions("intellectual_disability",
+                                                              "autism",
+                                                              "Autismus")
 
-completeIDComparisons <- compareIDandAutism %>% bind_rows(compareIDandDD,
-                                                          compareIDandADHD,
-                                                          compareIDandLD)
+complete_id_comparisons <- compare_id_and_autism %>% bind_rows(compare_id_and_dd,
+                                                               compare_id_and_adhd,
+                                                               compare_id_and_ld)
 
-allComparisons <- completeADHDComparisons %>% bind_rows(completeDDComparisons,
-                                                        completeIDComparisons,
-                                                        completeAutismComparisons,
-                                                        completeLDComparisons,
-                                                        )
+all_comparisons <- complete_adhd_comparisons %>% bind_rows(complete_dd_comparisons,
+                                                           complete_id_comparisons,
+                                                           complete_autism_comparisons,
+                                                           complete_ld_comparisons,
+)
 
-heatmap <- allComparisons %>% ggplot(aes(x = FirstCondition, y = SecondCondition, fill = percentage)) +
+heatmap <- all_comparisons %>% ggplot(aes(x = first_condition, y = second_condition, fill = percentage)) +
   geom_tile(
     width = 0.9,
     height = 0.9,
+    color = "white",
+    linewidth = 0.5
   ) +
   scale_fill_gradient(
     low = "#FCE4EC",
-    high = "#AD1457"
+    high = "#AD1457",
+    name = "Anteil (%)"
   ) +
   theme_bw() +
   theme(
-    axis.text.x = element_text(angle = 45, hjust = 1, size = 10),
-    axis.text.y = element_text(size = 10),
-    title = element_text(size = 9)
+    axis.text.x = element_text(angle = 35, hjust = 1, size = 10, color = "black"),
+    axis.text.y = element_text(size = 10, color = "black"),
+    axis.title = element_blank(),
+    plot.title = element_text(size = 13, hjust = 0.5, face = "bold",
+                              margin = margin(b = 20)),
+    plot.caption = element_text(size = 9, hjust = 0, color = "grey30",
+                                margin = margin(t = 15)),
+    legend.title = element_text(size = 10, face = "bold"),
+    legend.text = element_text(size = 9),
+    panel.grid = element_blank(),
+    # panel.background = element_rect(fill = "grey90"),
+    # panel.border = element_blank(),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.position = "right"
   ) +
   labs(
-    title = "Prevalence of different conditions\n in children",
+    title = "Gemeinsames Auftreten verschiedener\nDiagnosen bei Kindern",
     x = "",
-    y = "",
-    dictionary = "Percentage"
+    y = ""
   ) +
   coord_fixed() +
-  geom_text(mapping = aes(label = round(percentage))) 
- 
-  
+  geom_text(mapping = aes(label = round(percentage)),
+            size = 3.5,
+            color = "black")
+
+
 heatmap
