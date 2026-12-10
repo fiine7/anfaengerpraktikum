@@ -1,5 +1,41 @@
 ---
-title: "presentation"
-format: html
+title: "Präsentation des Basisprojekts"
+format: 
+  revealjs:
+    theme: moon
 ---
+
+## ADHS und weitere Entwicklungsstörungen bei Kindern
+
+* Wie häufig treten Diagnosen gemeinsam auf?
+
+## Aufbau der Präsentation
+
+* 1. Häufigkeit
+*  Wie oft werden ADHS und weitere Entwicklungsstörungen nach Alter und Geschlecht berichtet?
+* 2. Gemeinsames Auftreten
+*  Welche Diagnosen werden innerhalb derselben Kinder häufig zusammen berichtet?
+* 3. Allgemeine Gesundheit
+*  Wie hängt der allgemeine Gesundheitszustand mit den Diagnosen zusammen?
+* 4. Bildungsstatus der Eltern
+*  Gibt es eine Korrelation zwischen den Diagnosen und dem Bildungsniveau der Eltern? 
+
+## Forschungsfrage 2
+* **Welche Störungen treten häufig gemeinsam auf, wie etwa ADHS und Lernstörungen?**
+
+## Vergleich bedingter Anteile
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+* Anteil mit Diagnose B unter den Kindern mit Diagnose A
+* P( B | A )
+
+::: {.column width="50%"}
+* Bedeutung: 
+* Wie viel Prozent der Kinder, bei denen Diagnose A berichtet wurde, haben auch Diagnose B?
+
+
+
 
