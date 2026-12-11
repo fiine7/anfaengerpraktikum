@@ -1,7 +1,7 @@
 # Question 2:
 # Which disorders frequently occur together, such as ADHD and learning disabilities?
 
-child24 <- child24
+child24 <- read.csv("../child24.csv")
 library(ggplot2)
 library(dplyr)
 library(purrr)
@@ -213,7 +213,7 @@ heatmap <- all_comparisons %>% ggplot(aes(x = first_condition, y = second_condit
 
 heatmap
 ggsave(
-  filename = "plots/heatmap.png",
+  filename = "../plots/heatmap.png",
   plot = heatmap,
   width = 10,
   height = 8,

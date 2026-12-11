@@ -1,41 +1,310 @@
 ---
-title: "Präsentation des Basisprojekts"
-format: 
+title: "ADHS und weitere Entwicklungsstörungen bei Kindern"
+author: "Shijie Gao, Jiaye Gao, Shuyan Lin, Josefine Perreiter"
+date: "München · 14.01.2027"
+lang: de
+format:
   revealjs:
-    theme: moon
+    theme: simple
+    slide-number: true
+    progress: true
+    center: false
+    transition: none
+    width: 1280
+    height: 720
+    code-fold: false
+    fontsize: 28px
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
 
-## ADHS und weitere Entwicklungsstörungen bei Kindern
+```{r}
+#| include: false
+library(ggplot2)
+```
 
-* Wie häufig treten Diagnosen gemeinsam auf?
+```{r}
+#| label: setup
+#| include: false
+
+
+source("../code/question2.R")
+```
+
+# BASISPROJEKT · NHIS
+
+# PROJEKT & DATEN
+
+## Das Projekt nutzt eine US-Bevölkerungsbefragung
+
+Der NHIS Child Interview erfasst Gesundheit und soziodemografische Merkmale von Kindern
+
+:::{style = "height: 100px;"}
+:::
+
+::: {.columns}
+::: {.column width="33%"}
+### Population
+
+* Kinder in den USA
+
+* Befragungsdaten, keine klinische Stichprobe
+:::
+::: {.column width="33%"}
+### Themen
+
+* ADHS und weitere Diagnosen
+
+* u. a. Autismus, Entwicklungs- verzögerung, Lernbehinderung
+:::
+::: {.column width="34%"}
+### Variablen
+
+* Merkmale des Kindes und der Familie
+
+* z. B. Alter, Geschlecht, ethnische Zuordnung, Bildung der Eltern
+:::
+:::
+
+
+
+
+
+# PROJEKTÜBERBLICK
 
 ## Aufbau der Präsentation
 
-* 1. Häufigkeit
-*  Wie oft werden ADHS und weitere Entwicklungsstörungen nach Alter und Geschlecht berichtet?
-* 2. Gemeinsames Auftreten
-*  Welche Diagnosen werden innerhalb derselben Kinder häufig zusammen berichtet?
-* 3. Allgemeine Gesundheit
-*  Wie hängt der allgemeine Gesundheitszustand mit den Diagnosen zusammen?
-* 4. Bildungsstatus der Eltern
-*  Gibt es eine Korrelation zwischen den Diagnosen und dem Bildungsniveau der Eltern? 
+:::{style = "height: 100px;"}
+:::
 
-## Forschungsfrage 2
-* **Welche Störungen treten häufig gemeinsam auf, wie etwa ADHS und Lernstörungen?**
+::: {.columns}
+::: {.column width="50%"}
+### 01 · Häufigkeit
+
+Wie oft werden ADHS und weitere Entwicklungsstörungen nach Alter und Geschlecht berichtet?
+
+### 02 · Gemeinsames Auftreten
+
+Welche Diagnosen werden innerhalb derselben Kinder häufig zusammen berichtet?
+:::
+::: {.column width="50%"}
+### 03 · Allgemeine Gesundheit
+
+Wie hängt der allgemeine Gesundheitszustand mit den Diagnosen zusammen?
+
+### 04 · Bildungsstatus der Eltern
+
+Gibt es eine Korrelation zwischen den Diagnosen und dem Bildungsniveau der Eltern?
+:::
+:::
+
+# Forschungsfrage 2
+
+## Welche Störungen treten häufig gemeinsam auf, wie etwa ADHS und Lernstörungen?
+
+:::{style = "height: 100px;"}
+:::
+
+In unserer Analyse haben wir hierfür die bedingten Häufigkeiten verwendet.
+
+
+
+
 
 ## Vergleich bedingter Anteile
 
-:::: {.columns}
+Für jedes Paar von zwei Diagnosen betrachten wir:
 
+:::{.text-center}
+
+Anteil mit Diagnose B
+
+unter den Kindern mit Diagnose A
+
+\\[
+P(B \\mid A)
+\\]
+:::
+
+### Bedeutung:
+
+Wie viel Prozent der Kinder, bei denen Diagnose A berichtet wurde, haben auch Diagnose B?
+
+### Berechnung:
+
+Im Zähler steht der Anteil der Kinder mit beiden Diagnosen.
+
+Im Nenner steht der Anteil der Kinder mit Diagnose A.
+
+
+
+
+# ERGEBNISSE
+
+## Ergebnis der Auswertung als Heatmap
+
+```{r}
+#| label: Heatmap
+#| fig-align: center
+#| warning: false
+#| message: false
+#| echo: false
+
+heatmap
+```
+
+## Ergebnis der Auswertung als Heatmap
+
+**Interpretation einer einzelnen Zelle:**
+
+Anteil der Kinder mit der Diagnose auf der y-Achse unter den Kindern mit Diagnose auf der x-Achse
+
+Gerundete Prozentwerte
+
+
+
+
+
+## Ergebnis der Auswertung als Heatmap
+
+![](image1.png){fig-align="center" width="68%"}
+
+**Interpretation einer einzelnen Zelle:**
+
+Anteil der Kinder mit der Diagnose auf der y-Achse unter den Kindern mit Diagnose auf der x-Achse
+
+Gerundete Prozentwerte
+
+**Die Legende zeigt die Farbcodierung der Anteile**
+
+
+
+
+
+# ERGEBNISSE · INTERPRETATION
+
+## Zusammenhang zwischen Lernstörung und intellektueller Beeinträchtigung
+
+:::{style = "height: 100px;"}
+:::
+
+::: {.columns}
 ::: {.column width="50%"}
+<div class="stat">**83 %**</div>
 
-* Anteil mit Diagnose B unter den Kindern mit Diagnose A
-* P( B | A )
+der Kinder mit intellektueller Beeinträchtigung
 
+haben auch eine Lernstörung.
+:::
 ::: {.column width="50%"}
-* Bedeutung: 
-* Wie viel Prozent der Kinder, bei denen Diagnose A berichtet wurde, haben auch Diagnose B?
+<div class="stat">**19 %**</div>
+
+der Kinder mit Lernstörung
+
+haben auch eine intellektuelle Beeinträchtigung.
+:::
+:::
+
+<small>Die Prozentangaben sind gerundet.</small>
 
 
+
+
+## Eine Entwicklungsverzögerung wird mit mehreren Diagnosen berichtet
+
+In dieser Gruppe zeigen sich auch intellektuelle Beeinträchtigung, Lernstörungen und Autismus häufig.
+
+::: {.columns}
+::: {.column width="33%"}
+<div class="stat">**57 %**</div>
+
+der Kinder mit Entwicklungs- 
+verzögerung
+
+haben auch eine intellektuelle Beeinträchtigung.
+:::
+::: {.column width="33%"}
+<div class="stat">**36 %**</div>
+
+von ihnen haben auch Autismus
+:::
+::: {.column width="34%"}
+<div class="stat">**35 %**</div>
+
+von ihnen haben auch eine Lernstörung
+:::
+:::
+
+<small>Die Prozentangaben sind gerundet.</small>
+
+
+
+
+## Auch bei ADHS und Autismus werden weitere Diagnosen mitberichtet
+
+::: {.columns}
+::: {.column width="50%"}
+### Kinder mit ADHS
+
+| Anteil | Diagnose |
+|---:|---|
+| 49 % | intellektuelle Beeinträchtigung |
+| 44 % | Autismus |
+| 44 % | Lernstörung |
+| 27 % | Entwicklungsverzögerung |
+:::
+::: {.column width="50%"}
+### Kinder mit Autismus
+
+| Anteil | Diagnose |
+|---:|---|
+| 43 % | intellektuelle Beeinträchtigung |
+| 25 % | Entwicklungsverzögerung |
+| 24 % | Lernstörung |
+| 16 % | ADHS |
+:::
+:::
+
+:::{style = "height: 100px;"}
+:::
+
+<small>Die Prozentangaben sind gerundet.</small>
+
+
+
+# EINORDNUNG
+
+## Bei diesen Aussagen muss folgendes beachtet werden:
+
+:::{style = "height: 100px;"}
+:::
+
+### Fehlende Werte
+
+Je Diagnosenpaar kann die Zahl auswertbarer Kinder variieren.
+
+Fehlende Werte haben wir aus der Analyse ausgeschlossen
+
+:::{style = "height: 25px;"}
+:::
+
+### Alle jemals vergebenen Diagnosen verwendet
+
+Der Plot berücksichtigt also nicht, ob die Störung aktuell noch vorliegt
+
+Bei bspw. Autismus und ADHS ohnehin lebenslange Diagnose, während Entwicklungsverzögerungen temporär sein können
+
+
+
+
+## Vielen Dank
+
+### Fragen und Diskussion
+
+
+
+ Shijie Gao, Jiaye Gao, Shuyan Lin, Josefine Perreiter · München · NHIS Child Interview
 
 
