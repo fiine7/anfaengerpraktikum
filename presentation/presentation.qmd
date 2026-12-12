@@ -1,7 +1,6 @@
 ---
 title: "ADHS und weitere Entwicklungsstörungen bei Kindern"
 author: "Shijie Gao, Jiaye Gao, Shuyan Lin, Josefine Perreiter"
-date: "München · 14.01.2027"
 lang: de
 format:
   revealjs:
@@ -175,7 +174,7 @@ heatmap
 
 ::: {style="text-align: center; color: #174A5B;"}
 
-Anteil der Kinder mit der Diagnose auf der y-Achse unter den Kindern mit Diagnose auf der x-Achse
+Anteil der Kinder mit der Diagnose auf der y-Achse unter den Kindern mit der Diagnose auf der x-Achse
 
 :::
 
@@ -337,7 +336,7 @@ von ihnen haben auch eine Lernstörung
 :::{style = "height: 50px;"}
 :::
 
-### Fragen und Diskussion
+
 
 :::{style = "height: 100px;"}
 :::
