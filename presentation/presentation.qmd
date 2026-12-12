@@ -57,14 +57,14 @@ Der NHIS Child Interview erfasst Gesundheit und soziodemografische Merkmale von 
 
 * ADHS und weitere Diagnosen
 
-* u. a. Autismus, Entwicklungs- verzögerung, Lernbehinderung
+* u.a. Autismus, Entwicklungs- verzögerung, Lernbehinderung
 :::
 ::: {.column width="34%"}
 ### Variablen
 
 * Merkmale des Kindes und der Familie
 
-* z. B. Alter, Geschlecht, ethnische Zuordnung, Bildung der Eltern
+* z.B. Alter, Geschlecht, ethnische Zuordnung, Bildung der Eltern
 :::
 :::
 
@@ -117,7 +117,12 @@ In unserer Analyse haben wir hierfür die bedingten Häufigkeiten verwendet.
 
 Für jedes Paar von zwei Diagnosen betrachten wir:
 
-:::{.text-center}
+:::{style = "height: 20px;"}
+:::
+
+::: {style="border: 2px solid #2c3e50; padding: 15px; border-radius: 8px; background-color: #DCECEF;"}
+
+::: {style="text-align: center; color: #174A5B;"}
 
 Anteil mit Diagnose B
 
@@ -127,6 +132,7 @@ unter den Kindern mit Diagnose A
 P(B \\mid A)
 \\]
 :::
+:::
 
 ### Bedeutung:
 
@@ -134,9 +140,9 @@ Wie viel Prozent der Kinder, bei denen Diagnose A berichtet wurde, haben auch Di
 
 ### Berechnung:
 
-Im Zähler steht der Anteil der Kinder mit beiden Diagnosen.
+* Im Zähler steht der Anteil der Kinder mit beiden Diagnosen.
 
-Im Nenner steht der Anteil der Kinder mit Diagnose A.
+* Im Nenner steht der Anteil der Kinder mit Diagnose A.
 
 
 
@@ -157,27 +163,29 @@ heatmap
 
 ## Ergebnis der Auswertung als Heatmap
 
-**Interpretation einer einzelnen Zelle:**
-
-Anteil der Kinder mit der Diagnose auf der y-Achse unter den Kindern mit Diagnose auf der x-Achse
-
-Gerundete Prozentwerte
-
-
-
-
-
-## Ergebnis der Auswertung als Heatmap
-
-![](image1.png){fig-align="center" width="68%"}
+:::{style = "height: 20px;"}
+:::
 
 **Interpretation einer einzelnen Zelle:**
 
+:::{style = "height: 50px;"}
+:::
+
+::: {style="border: 2px solid #2c3e50; padding: 15px; border-radius: 8px; background-color: #DCECEF;"}
+
+::: {style="text-align: center; color: #174A5B;"}
+
 Anteil der Kinder mit der Diagnose auf der y-Achse unter den Kindern mit Diagnose auf der x-Achse
 
-Gerundete Prozentwerte
+:::
 
-**Die Legende zeigt die Farbcodierung der Anteile**
+:::
+
+:::{style = "height: 50px;"}
+:::
+
+<small>(Gerundete Prozentwerte)</small>
+
 
 
 
@@ -192,19 +200,26 @@ Gerundete Prozentwerte
 
 ::: {.columns}
 ::: {.column width="50%"}
+::: {style="border: 2px solid #2c3e50; padding: 15px; border-radius: 8px; background-color: #DCECEF;"}
 <div class="stat">**83 %**</div>
 
 der Kinder mit intellektueller Beeinträchtigung
 
 haben auch eine Lernstörung.
 :::
+:::
 ::: {.column width="50%"}
+::: {style="border: 2px solid #2c3e50; padding: 15px; border-radius: 8px; background-color: #DCECEF;"}
 <div class="stat">**19 %**</div>
 
 der Kinder mit Lernstörung
 
 haben auch eine intellektuelle Beeinträchtigung.
 :::
+:::
+:::
+
+:::{style = "height: 100px;"}
 :::
 
 <small>Die Prozentangaben sind gerundet.</small>
@@ -214,10 +229,17 @@ haben auch eine intellektuelle Beeinträchtigung.
 
 ## Eine Entwicklungsverzögerung wird mit mehreren Diagnosen berichtet
 
+:::{style = "height: 10px;"}
+:::
+
 In dieser Gruppe zeigen sich auch intellektuelle Beeinträchtigung, Lernstörungen und Autismus häufig.
+
+:::{style = "height: 50px;"}
+:::
 
 ::: {.columns}
 ::: {.column width="33%"}
+::: {style="border: 2px solid #2c3e50; padding: 15px; border-radius: 8px; background-color: #DCECEF;"}
 <div class="stat">**57 %**</div>
 
 der Kinder mit Entwicklungs- 
@@ -225,16 +247,24 @@ verzögerung
 
 haben auch eine intellektuelle Beeinträchtigung.
 :::
+:::
 ::: {.column width="33%"}
+::: {style="border: 2px solid #2c3e50; padding: 15px; border-radius: 8px; background-color: #DCECEF;"}
 <div class="stat">**36 %**</div>
 
 von ihnen haben auch Autismus
 :::
+:::
 ::: {.column width="34%"}
+::: {style="border: 2px solid #2c3e50; padding: 15px; border-radius: 8px; background-color: #DCECEF;"}
 <div class="stat">**35 %**</div>
 
 von ihnen haben auch eine Lernstörung
 :::
+:::
+:::
+
+:::{style = "height: 100px;"}
 :::
 
 <small>Die Prozentangaben sind gerundet.</small>
@@ -243,6 +273,9 @@ von ihnen haben auch eine Lernstörung
 
 
 ## Auch bei ADHS und Autismus werden weitere Diagnosen mitberichtet
+
+:::{style = "height: 50px;"}
+:::
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -283,27 +316,31 @@ von ihnen haben auch eine Lernstörung
 
 ### Fehlende Werte
 
-Je Diagnosenpaar kann die Zahl auswertbarer Kinder variieren.
+* Je Diagnosenpaar kann die Zahl auswertbarer Kinder variieren.
 
-Fehlende Werte haben wir aus der Analyse ausgeschlossen
+* Fehlende Werte haben wir aus der Analyse ausgeschlossen
 
 :::{style = "height: 25px;"}
 :::
 
 ### Alle jemals vergebenen Diagnosen verwendet
 
-Der Plot berücksichtigt also nicht, ob die Störung aktuell noch vorliegt
+* Der Plot berücksichtigt also nicht, ob die Störung aktuell noch vorliegt
 
-Bei bspw. Autismus und ADHS ohnehin lebenslange Diagnose, während Entwicklungsverzögerungen temporär sein können
+* Bei bspw. Autismus und ADHS ohnehin lebenslange Diagnose, während Entwicklungsverzögerungen temporär sein können
 
 
 
 
 ## Vielen Dank
 
+:::{style = "height: 50px;"}
+:::
+
 ### Fragen und Diskussion
 
-
+:::{style = "height: 100px;"}
+:::
 
  Shijie Gao, Jiaye Gao, Shuyan Lin, Josefine Perreiter · München · NHIS Child Interview
 
