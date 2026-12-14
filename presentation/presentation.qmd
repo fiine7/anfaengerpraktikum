@@ -32,13 +32,14 @@ library(ggplot2)
 source("../code/question2.R")
 ```
 
-# BASISPROJEKT · NHIS
+
+# Was können uns Gesundheitsdaten über die Entwicklung von Kindern verraten? 
 
 # PROJEKT & DATEN
 
-## Das Projekt nutzt eine US-Bevölkerungsbefragung
+## US-Bevölkerungsbefragung
 
-Der NHIS Child Interview erfasst Gesundheit und soziodemografische Merkmale von Kindern
+Das NHIS Child Interview erfasst Gesundheit und soziodemografische Merkmale von Kindern
 
 :::{style = "height: 100px;"}
 :::
@@ -49,7 +50,7 @@ Der NHIS Child Interview erfasst Gesundheit und soziodemografische Merkmale von 
 
 * Kinder in den USA
 
-* Befragungsdaten, keine klinische Stichprobe
+* Erhebungsmethode: Befragung
 :::
 ::: {.column width="33%"}
 ### Themen
@@ -68,10 +69,6 @@ Der NHIS Child Interview erfasst Gesundheit und soziodemografische Merkmale von 
 :::
 
 
-
-
-
-# PROJEKTÜBERBLICK
 
 ## Aufbau der Präsentation
 
@@ -331,7 +328,7 @@ von ihnen haben auch eine Lernstörung
 
 
 
-## Vielen Dank
+## Vielen Dank für die Aufmerksamkeit
 
 :::{style = "height: 50px;"}
 :::
