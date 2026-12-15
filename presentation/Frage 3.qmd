@@ -1,0 +1,291 @@
+---
+title: "Grundlegendes Praxisprojekt: ADHS bei Kindern (NHIS 2024)"
+subtitle: "Forschungsfrage 3: Allgemeiner Gesundheitszustand und ADHS"
+author: "Jiaye Gao"
+institute: "Institut für Statistik, LMU München"
+date: "München, 12.17.2026"
+lang: de
+resource-path:
+  - "."
+  - "Abbildungen"
+  - "Results"
+  - "results"
+  - "../Results"
+format:
+  revealjs:
+    theme: simple
+    width: 1280
+    height: 720
+    margin: 0.04
+    auto-stretch: false
+    slide-number: c
+    embed-resources: true
+    transition: none
+    fig-align: center
+    fontsize: 24pt
+    include-in-header:
+      text: |
+        <style>
+          .reveal h2 {
+            font-size: 1.15em;
+            margin-bottom: 0.35em;
+          }
+          .reveal .q3-cols {
+            display: flex;
+            align-items: center;
+          }
+          .reveal .column {
+            box-sizing: border-box;
+          }
+          .reveal .q3-fig {
+            padding-right: 0.45em;
+          }
+          .reveal .q3-fig p {
+            margin: 0;
+          }
+          .reveal .q3-fig img {
+            width: 100%;
+            max-height: 550px;
+            object-fit: contain;
+            margin: 0 !important;
+            display: block;
+          }
+          .reveal .q3-side {
+            padding-left: 0.50em;
+            font-size: 0.63em;
+            line-height: 1.32;
+          }
+          .reveal .q3-side p {
+            margin-top: 0.30em;
+            margin-bottom: 0.18em;
+          }
+          .reveal .q3-side ul {
+            margin: 0 0 0.40em 0;
+            padding-left: 1.05em;
+          }
+          .reveal .q3-side li {
+            margin-bottom: 0.26em;
+          }
+          .reveal .q3-left {
+            padding-right: 0.45em;
+          }
+          .reveal .q3-right {
+            padding-left: 0.45em;
+          }
+          .reveal table.q3-table {
+            width: 100%;
+            font-size: 0.58em;
+            border-collapse: collapse;
+            margin: 0 auto 0.45em auto;
+          }
+          .reveal table.q3-table caption {
+            font-size: 0.94em;
+            color: #444;
+            margin-bottom: 0.30em;
+            text-align: center;
+          }
+          .reveal table.q3-table th,
+          .reveal table.q3-table td {
+            padding: 0.26em 0.45em;
+            border-bottom: 1px solid #d9d9d9;
+          }
+          .reveal table.q3-table tbody tr:nth-child(odd) {
+            background-color: #f5f5f5;
+          }
+          .reveal table.q3-table th:first-child,
+          .reveal table.q3-table td:first-child {
+            font-weight: 700;
+            border-right: 1px solid #bdbdbd;
+            text-align: left;
+          }
+          .reveal .q3-box {
+            font-size: 0.59em;
+            line-height: 1.32;
+            margin-top: 0.28em;
+          }
+          .reveal .q3-box p {
+            margin-top: 0.18em;
+            margin-bottom: 0.18em;
+          }
+          .reveal .q3-box ul {
+            margin: 0;
+            padding-left: 1.08em;
+          }
+          .reveal .q3-box li {
+            margin-bottom: 0.22em;
+          }
+          .reveal .q3-muted {
+            color: #9e9e9e;
+          }
+        </style>
+editor: source
+---
+
+```{r setup-q3, include=FALSE}
+library(knitr)
+
+# Hinweis für die Endabgabe:
+# Falls child24.csv vorliegt, können die Kennzahlen direkt reproduzierbar
+# per source("Program/q3_health_adhd.R") berechnet werden.
+
+q3_summary <- data.frame(
+  Kennzahl = c(
+    "Fallzahl (n)",
+    "Median (50-%-Quantil)",
+    "Quartilsbereich (Q25\u2013Q75)",
+    "Anteil \u201eExcellent\u201c",
+    "Anteil \u201eExcellent\u201c / \u201eVery Good\u201c",
+    "Anteil \u201eGood\u201c oder schlechter",
+    "Anteil \u201eFair\u201c / \u201ePoor\u201c"
+  ),
+  `Mit ADHS` = c(
+    "896",
+    "Very Good",
+    "Excellent bis Good",
+    "42,6 %",
+    "74,1 %",
+    "25,9 %",
+    "5,6 %"
+  ),
+  `Ohne ADHS` = c(
+    "6.547",
+    "Excellent",
+    "Excellent bis Very Good",
+    "63,4 %",
+    "86,7 %",
+    "13,3 %",
+    "2,1 %"
+  ),
+  `Differenz (PP)` = c(
+    "\u2014",
+    "\u22121 Stufe",
+    "Q75: \u22121 Stufe",
+    "\u221220,8",
+    "\u221212,6",
+    "+12,6",
+    "+3,5"
+  ),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+q3_or <- data.frame(
+  `Schwellenwert (Dichotomisierung)` = c(
+    "\u201eFair\u201c / \u201ePoor\u201c vs. \u201eGood\u201c\u2013\u201eExcellent\u201c",
+    "Nicht \u201eExcellent\u201c vs. \u201eExcellent\u201c"
+  ),
+  `Mit ADHS` = c("5,6 %", "57,4 %"),
+  `Ohne ADHS` = c("2,1 %", "36,6 %"),
+  `Deskriptives OR` = c("ca. 2,8 (2,77)", "ca. 2,3 (2,33)"),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+```
+
+## Agenda
+
+[1. Überblick und Datenbasis]{.q3-muted}
+
+[2. Häufigkeit nach Alter und Geschlecht]{.q3-muted}
+
+[3. Komorbiditäten]{.q3-muted}
+
+**4. Allgemeiner Gesundheitszustand und ADHS**
+
+[5. Bildungsabschluss der Eltern]{.q3-muted}
+
+[6. Zusammenfassung und Diskussion]{.q3-muted}
+
+::: {.notes}
+
+* Zeitrahmen: ca. 0:15 Min.
+* Blick zum Vorredner, dann ins Publikum: Dank für den Überblick zu den Komorbiditäten und klare Überleitung zu Forschungsfrage 3.
+:::
+
+## Allgemeiner Gesundheitszustand nach ADHS-Status
+
+:::: {.columns .q3-cols}
+
+::: {.column .q3-fig width="68%"}
+![Gruppiertes Balkendiagramm der relativen Häufigkeiten des allgemeinen Gesundheitszustands bei Kindern mit und ohne ADHS](Q3_Gesundheitszustand_ADHS_grouped.png){width="100%"}
+:::
+
+::: {.column .q3-side width="32%"}
+**Datenbasis (NHIS 2024, ungewichtet)**
+
+* Kinder 2–17 Jahre (*N* = 7.443)
+* Mit ADHS: *n* = 896 | Ohne ADHS: *n* = 6.547
+
+**Zentrale Beobachtungen**
+
+* Mehrheit gut+: **74,1 %** vs. **86,7 %** (*Excellent / Very Good*)
+* **„Excellent“**: **−20,8 Prozentpunkte** bei ADHS (42,6 % vs. 63,4 %)
+* **„Very Good“ bis „Poor“**: durchgängig höhere Anteile mit ADHS (*Good*: **20,3 %** vs. **11,2 %**)
+* **„Good“ oder schlechter**: **25,9 %** vs. **13,3 %** (knapp doppelt so hoch)
+* **Zusätzlich (ordinal)**: Median *Very Good* vs. *Excellent*; 75-%-Quantil *Good* vs. *Very Good*
+:::
+
+::::
+
+::: {.notes}
+
+* Zeitrahmen: ca. 1:35 Min. | Sprechtempo: ruhig (ca. 115 Wörter/Min.)
+* Zuerst mit dem Mauszeiger Achsen, Legende und Fallzahlen abfahren (unbedingt „relative Häufigkeiten“, NICHT „relative Anteile“ sagen; Grafik vorab entsprechend korrigieren).
+* Erst die hohe Mehrheit in beiden Gruppen benennen, dann die systematische Rechtsverschiebung bei ADHS.
+* Bei Prozentdifferenzen immer „Prozentpunkte“ verwenden.
+* Vor dem Nennen von Summen („Good“ bis „Poor“) und Median/75-%-Quantil ausdrücklich „ergänzend / zusätzlich zur Grafik“ sagen.
+:::
+
+## Deskriptive Kennzahlen, Odds Ratios und Einordnung
+
+::::: {.columns}
+
+:::: {.column .q3-left width="56%"}
+
+```{r q3-table-summary, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::kable(
+  q3_summary,
+  caption = "Ordinale Kennzahlen und Anteile (NHIS 2024, 2\u201317 Jahre; PP = Prozentpunkte)",
+  format = "html",
+  align = c("l", "c", "c", "c"),
+  table.attr = 'class="q3-table"'
+)
+
+```
+
+::::
+
+:::: {.column .q3-right width="44%"}
+
+```{r q3-table-or, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::kable(
+  q3_or,
+  caption = "Deskriptive Odds Ratios nach Schwellenwert",
+  format = "html",
+  align = c("l", "c", "c", "c"),
+  table.attr = 'class="q3-table"'
+)
+
+```
+
+::: {.q3-box}
+**Einordnung & methodische Grenzen**
+
+* **OR-Interpretation**: Die **Chance (im Sinne einer Quote)** ist in der ADHS-Gruppe für *Fair / Poor* etwa **2,8-mal**, für *nicht Excellent* etwa **2,3-mal so hoch** wie ohne ADHS.
+* **Abwägung**: Dichotomisierung komprimiert die 5 Stufen, liefert aber eine sehr greifbare Kennzahl.
+* **Stichprobe**: rein deskriptiv, ungewichtet (ohne `WTFA_A`).
+* **Querschnittsdaten**: Gruppenunterschiede / Zusammenhänge – **keine Kausalität**.
+:::
+::::
+
+:::::
+
+::: {.notes}
+
+* Zeitrahmen: ca. 1:40 Min. | Sprechtempo: bei Zahlen und OR leicht verlangsamen (ca. 110 Wörter/Min.)
+* Links: Ordinale Kennzahlen kurz überfliegen (kein Mittelwert, kein metrischer IQR, sondern Median & Quartilsbereich/75-%-Quantil).
+* Rechts: Beide Schwellenwerte nacheinander erklären, strikt mit „Chance – im Sinne einer Quote“ (NIE „wahrscheinlicher, dass beides gemeinsam auftritt“).
+* Methodische Abwägung (Informationskompression vs. Anschaulichkeit) sowie beide Grenzen (ohne WTFA_A, Querschnittsdaten ohne Kausalität) klar benennen.
+* Keine Signifikanzaussagen („signifikant“ vermeiden). Abschließend knappes Fazit ziehen und an Q4 (Bildungsabschluss der Eltern) übergeben.
+:::
