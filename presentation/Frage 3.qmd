@@ -7,6 +7,8 @@ date: "München, 12.17.2026"
 lang: de
 resource-path:
   - "."
+  - "plots"
+  - "../plots"
   - "Abbildungen"
   - "Results"
   - "results"
