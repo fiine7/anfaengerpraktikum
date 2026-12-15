@@ -1,0 +1,320 @@
+---
+title: "Entwicklungsstörungen bei Kindern"
+subtitle: "Grundlegendes Praxisprojekt · Forschungsfrage 1"
+format:
+  revealjs:
+    theme: simple
+    embed-resources: true
+    slide-number: true
+    slide-level: 2
+    width: 1600
+    height: 900
+    margin: 0.06
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+library(ggplot2)
+
+# Ergebnisse der eigenen ungewichteten Auswertung (NHIS 2024).
+# Die Werte sind für die Präsentation gerundet.
+alter <- c("0–1", "2–5", "6–11", "12–17")
+krankheiten <- c("ADHS", "Autismus", "Entwicklungsverzögerung",
+                 "Intellektuelle Beeinträchtigung", "Lernstörung")
+farben <- c("Männlich" = "#3568A8", "Weiblich" = "#A64F79")
+
+stichprobe <- data.frame(
+  Altersgruppe = rep(alter, each = 2),
+  Geschlecht = rep(c("Männlich", "Weiblich"), 4),
+  Anzahl = c(452,454,836,793,1338,1292,1674,1518)
+)
+stichprobe$Altersgruppe <- factor(stichprobe$Altersgruppe, levels = alter)
+stichprobe$Geschlecht <- factor(stichprobe$Geschlecht, levels = names(farben))
+
+resultate <- data.frame(
+  Disorder = rep(krankheiten, each = 8),
+  Altersgruppe = rep(rep(alter, each = 2), 5),
+  Geschlecht = rep(c("Männlich", "Weiblich"), 20),
+  Prozent = c(
+    NA,NA,2.40,0.88,17.51,7.98,21.17,11.62,
+    NA,NA,6.36,2.65,6.89,2.63,5.44,2.11,
+    2.21,2.20,11.72,4.79,10.18,3.79,5.68,3.30,
+    0,0.44,2.39,0.51,2.62,1.39,3.05,1.65,
+    NA,NA,5.52,1.64,11.77,7.43,13.82,8.44
+  )
+)
+resultate$Altersgruppe <- factor(resultate$Altersgruppe, levels = alter)
+resultate$Geschlecht <- factor(resultate$Geschlecht, levels = names(farben))
+
+zusammenhang_long <- data.frame(
+  Disorder = rep(c("ADHS", "Autismus", "Entwicklungs-\nverzögerung",
+                   "Intellektuelle\nBeeinträchtigung", "Lernstörung"), each = 2),
+  Variable = rep(c("Altersgruppe", "Geschlecht"), 5),
+  K = c(0.173,0.120,0.021,0.091,0.064,0.098,0.024,0.051,0.102,0.082)
+)
+zusammenhang_long$Disorder <- factor(zusammenhang_long$Disorder,
+                                    levels = unique(zusammenhang_long$Disorder))
+
+basis <- theme_minimal(base_size = 16) + theme(
+  legend.position = "top",
+  panel.grid.major.x = element_blank(),
+  panel.grid.minor = element_blank(),
+  plot.title = element_text(face = "bold", colour = "#182C40"),
+  axis.text = element_text(colour = "#536477"),
+  plot.margin = margin(8,12,8,8)
+)
+
+diagramm <- function(name, maximum, schritt) {
+  dat <- resultate[resultate$Disorder == name & !is.na(resultate$Prozent), ]
+  ggplot(dat, aes(Altersgruppe, Prozent, fill = Geschlecht)) +
+    geom_col(position = position_dodge(0.85), width = 0.75) +
+    geom_text(aes(label = paste0(formatC(Prozent, digits = 2, format = "f", decimal.mark = ","), " %")),
+              position = position_dodge(0.85), vjust = -0.5, size = 4) +
+    scale_fill_manual(values = farben) +
+    scale_x_discrete(drop = FALSE) +
+    scale_y_continuous(breaks = seq(0, maximum, schritt),
+                       limits = c(0, maximum), expand = expansion(mult = c(0, 0.04))) +
+    labs(title = name, x = "Altersgruppe (Jahre)", y = "Anteil (%)", fill = NULL) +
+    basis
+}
+```
+
+## Entwicklungsstörungen bei Kindern
+
+Eine deskriptive Analyse nach Alter und Geschlecht
+
+::: {.callout-note icon=false}
+### Forschungsfrage
+Wie häufig werden ADHS und andere Entwicklungsstörungen in verschiedenen Alters- und Geschlechtsgruppen berichtet?
+:::
+
+:::: {.columns}
+::: {.column width="33%"}
+### 8.360
+Kinder in der Stichprobe
+:::
+::: {.column width="33%"}
+### 0–17
+Jahre
+:::
+::: {.column width="33%"}
+### 5
+Untersuchte Störungen
+:::
+::::
+
+Datengrundlage: National Health Interview Survey (NHIS), USA, 2024 · 358 Variablen · Querschnittsdaten
+
+## Datenbearbeitung
+
+::::: {.columns}
+:::: {.column width="48%"}
+::: {.callout-note icon=false}
+### Gruppierungsvariablen
+**Alter (AGEP_C)**
+
+- 0–1 Jahre
+- 2–5 Jahre
+- 6–11 Jahre
+- 12–17 Jahre
+
+**Geschlecht (SEX_C)**
+
+- Männlich / Weiblich
+:::
+::::
+:::: {.column width="48%"}
+::: {.callout-note icon=false}
+### Diagnosevariablen
+
+- ADHS (ADHDEV_C)
+- Autismus (ASDEV_C)
+- Lernstörung (LDEV_C)
+- Entwicklungsverzögerung (DDEV_C)
+- Intellektuelle Beeinträchtigung (IDEV1_C)
+:::
+::::
+:::::
+
+## Stichprobe
+
+Absolute Häufigkeiten nach Altersgruppe und Geschlecht
+
+:::: {.columns}
+::: {.column width="68%"}
+```{r}
+#| fig-width: 10
+#| fig-height: 5.3
+#| out-width: "100%"
+ggplot(stichprobe, aes(Altersgruppe, Anzahl, fill = Geschlecht)) +
+  geom_col(position = position_dodge(0.85), width = 0.75) +
+  geom_text(aes(label = Anzahl), position = position_dodge(0.85), vjust = -0.5, size = 4.5) +
+  scale_fill_manual(values = farben) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(x = "Altersgruppe (Jahre)", y = "Anzahl der Kinder", fill = NULL) + basis
+```
+:::
+::: {.column width="30%"}
+### 8.357 Kinder
+mit gültiger Geschlechtsangabe
+
+**4.300 Jungen**
+
+**4.057 Mädchen**
+
+3 Kinder ohne gültige Geschlechtsangabe ausgeschlossen.
+
+Unterschiedliche Gruppengrößen → Vergleich relativer Häufigkeiten.
+:::
+::::
+
+## ADHS und Lernstörung
+
+::: {.callout-note icon=false}
+### Fazit
+Beide Störungen werden in allen untersuchten Altersgruppen ab 2 Jahren bei Jungen häufiger berichtet als bei Mädchen. Die Anteile sind in älteren Gruppen höher.
+:::
+
+:::: {.columns}
+::: {.column width="49%"}
+```{r}
+#| fig-width: 7
+#| fig-height: 4.6
+#| out-width: "100%"
+diagramm("ADHS", 25, 5)
+```
+:::
+::: {.column width="49%"}
+```{r}
+#| fig-width: 7
+#| fig-height: 4.6
+#| out-width: "100%"
+diagramm("Lernstörung", 25, 5)
+```
+:::
+::::
+
+Für Kinder unter 2 Jahren wurden diese Diagnosen nicht erhoben.
+
+## Autismus und Entwicklungsverzögerung
+
+::: {.callout-note icon=false}
+### Fazit
+Autismus zeigt relativ stabile Anteile über die untersuchten Altersgruppen. Entwicklungsverzögerungen werden bei 2–5-Jährigen am häufigsten berichtet.
+:::
+
+:::: {.columns}
+::: {.column width="49%"}
+```{r}
+#| fig-width: 7
+#| fig-height: 4.6
+#| out-width: "100%"
+diagramm("Autismus", 15, 3)
+```
+:::
+::: {.column width="49%"}
+```{r}
+#| fig-width: 7
+#| fig-height: 4.6
+#| out-width: "100%"
+diagramm("Entwicklungsverzögerung", 15, 3)
+```
+:::
+::::
+
+Autismus wurde bei Kindern unter 2 Jahren nicht erhoben.
+
+## Intellektuelle Beeinträchtigung
+
+:::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| fig-width: 9
+#| fig-height: 5.6
+#| out-width: "100%"
+diagramm("Intellektuelle Beeinträchtigung", 5, 1)
+```
+:::
+::: {.column width="33%"}
+### Fazit
+
+- Insgesamt niedrige Anteile.
+- Ab 2 Jahren höhere Anteile bei Jungen.
+- Höhere Anteile in älteren Altersgruppen.
+
+**Achtung:** Andere Skalierung der y-Achse (0–5 %).
+:::
+::::
+
+## Ergänzende Analyse: Stärke der Zusammenhänge
+
+::: {.callout-note icon=false}
+### Fazit
+ADHS weist unter den fünf Störungen den stärksten Zusammenhang sowohl mit der Altersgruppe als auch mit dem Geschlecht auf.
+:::
+
+:::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| fig-width: 10
+#| fig-height: 4.8
+#| out-width: "100%"
+ggplot(zusammenhang_long, aes(Disorder, K, fill = Variable)) +
+  geom_col(position = position_dodge(0.85), width = 0.75) +
+  geom_text(aes(label = formatC(K, digits = 3, format = "f", decimal.mark = ",")),
+            position = position_dodge(0.85), vjust = -0.5, size = 4.5) +
+  scale_fill_manual(values = c("Altersgruppe" = "#3568A8", "Geschlecht" = "#A64F79")) +
+  scale_y_continuous(limits = c(0, 0.20), breaks = seq(0,0.20,0.05)) +
+  labs(x = NULL, y = "Pearsonscher Kontingenzkoeffizient K", fill = NULL) +
+  basis + theme(axis.text.x = element_text(size = 12))
+```
+:::
+::: {.column width="33%"}
+### Zentrale Ergebnisse
+
+**Altersgruppe:** ADHS und Lernstörung zeigen höhere K-Werte für Alter als für Geschlecht.
+
+**Geschlecht:** Bei den übrigen drei Störungen ist K für Geschlecht höher.
+
+**Insgesamt:** Eher schwache Zusammenhänge.
+:::
+::::
+
+Theoretischer Maximalwert: K = 0,707 · Ungewichtete Auswertung, 2–17 Jahre · Unadjustierte Zusammenhänge
+
+## Fazit und Limitationen
+
+::::: {.columns}
+:::: {.column width="48%"}
+::: {.callout-note icon=false}
+### Zentrale Ergebnisse
+**Geschlecht:** Ab 2 Jahren liegen die Anteile bei Jungen für alle fünf Störungen höher.
+
+**Alter:** ADHS und Lernstörung werden in älteren Gruppen häufiger berichtet.
+
+**Zusammenhang:** ADHS zeigt die höchsten K-Werte; insgesamt eher schwache Zusammenhänge.
+:::
+::::
+:::: {.column width="48%"}
+::: {.callout-warning icon=false}
+### Limitationen
+
+- Querschnittsdaten; keine kausalen Aussagen
+- Jemals berichtete Diagnosen
+- Ungewichtete Stichprobenanteile
+- Unterschiedliche Altersgrenzen
+- Fehlende Werte
+- Keine Adjustierung der Zusammenhänge
+:::
+::::
+:::::
+
+::: {.footer}
+Quelle: NHIS 2024, Sample Child File und Child Codebook.
+
+Foliengestaltung und Quarto-Code mit Unterstützung von ChatGPT.
+:::
