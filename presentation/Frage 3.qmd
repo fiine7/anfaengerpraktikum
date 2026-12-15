@@ -210,7 +210,8 @@ q3_or <- data.frame(
 :::: {.columns .q3-cols}
 
 ::: {.column .q3-fig width="68%"}
-![Gruppiertes Balkendiagramm der relativen Häufigkeiten des allgemeinen Gesundheitszustands bei Kindern mit und ohne ADHS](plots/Q3_Gesundheitszustand_ADHS_grouped.png){width="100%"}
+![Gruppiertes Balkendiagramm der relativen Häufigkeiten des allgemeinen Gesundheitszustands bei Kindern mit und ohne ADHS](../plots/Q3_Gesundheitszustand_ADHS_grouped.png){width="100%"}
+
 :::
 
 ::: {.column .q3-side width="32%"}
