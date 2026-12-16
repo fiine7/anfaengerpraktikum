@@ -1,7 +1,7 @@
 # Question 2:
 # Which disorders frequently occur together, such as ADHD and learning disabilities?
 
-child24 <- read.csv("../child24.csv")
+child24 <- read.csv("../data/child24.csv")
 library(ggplot2)
 library(dplyr)
 library(purrr)
