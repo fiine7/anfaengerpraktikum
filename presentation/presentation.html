@@ -666,6 +666,9 @@ Shijie Gao, Jiaye Gao, Shuyan Lin, Josefine Perreiter
 <h1>Forschungsfrage 3</h1>
 <p><small>Bearbeitet von Jiaye Gao</small></p>
 </section>
+<section id="wie-unterscheidet-sich-der-allgemeine-gesundheitszustand-von-kindern-mit-und-ohne-berichtete-adhs-diagnose" class="slide level2">
+<h2>Wie unterscheidet sich der allgemeine Gesundheitszustand von Kindern mit und ohne berichtete ADHS-Diagnose?</h2>
+</section>
 <section id="allgemeiner-gesundheitszustand-nach-adhs-status" class="slide level2">
 <h2>Allgemeiner Gesundheitszustand nach ADHS-Status</h2>
 <div class="columns q3-cols">
@@ -677,11 +680,6 @@ Shijie Gao, Jiaye Gao, Shuyan Lin, Josefine Perreiter
 </figure>
 </div>
 </div><div class="column q3-side" style="width:32%;">
-<p><strong>Datenbasis (NHIS 2024, ungewichtet)</strong></p>
-<ul>
-<li>Kinder 2–17 Jahre (<em>N</em> = 7.443)</li>
-<li>Mit ADHS: <em>n</em> = 896 | Ohne ADHS: <em>n</em> = 6.547</li>
-</ul>
 <p><strong>Zentrale Beobachtungen</strong></p>
 <ul>
 <li>Mehrheit gut+: <strong>74,1 %</strong> vs.&nbsp;<strong>86,7 %</strong> (<em>Excellent / Very Good</em>)</li>
@@ -692,10 +690,8 @@ Shijie Gao, Jiaye Gao, Shuyan Lin, Josefine Perreiter
 </ul>
 </div></div>
 </section>
-<section id="deskriptive-kennzahlen-odds-ratios-und-einordnung" class="slide level2">
-<h2>Deskriptive Kennzahlen, Odds Ratios und Einordnung</h2>
-<div class="columns">
-<div class="column q3-left" style="width:56%;">
+<section id="deskriptive-kennzahlen" class="slide level2">
+<h2>Deskriptive Kennzahlen</h2>
 <div class="cell">
 <div class="cell-output-display">
 <table class="q3-table caption-top">
@@ -755,7 +751,9 @@ Shijie Gao, Jiaye Gao, Shuyan Lin, Josefine Perreiter
 </table>
 </div>
 </div>
-</div><div class="column q3-right" style="width:44%;">
+</section>
+<section id="deskriptive-odds-ratios" class="slide level2">
+<h2>Deskriptive Odds Ratios</h2>
 <div class="cell">
 <div class="cell-output-display">
 <table class="q3-table caption-top">
@@ -786,15 +784,20 @@ Shijie Gao, Jiaye Gao, Shuyan Lin, Josefine Perreiter
 </div>
 </div>
 <div class="q3-box">
-<p><strong>Einordnung &amp; methodische Grenzen</strong></p>
 <ul>
 <li><strong>OR-Interpretation</strong>: Die <strong>Chance (im Sinne einer Quote)</strong> ist in der ADHS-Gruppe für <em>Fair / Poor</em> etwa <strong>2,8-mal</strong>, für <em>nicht Excellent</em> etwa <strong>2,3-mal so hoch</strong> wie ohne ADHS.</li>
+</ul>
+</div>
+</section>
+<section id="einordnung-methodische-grenzen" class="slide level2">
+<h2>Einordnung &amp; methodische Grenzen</h2>
+<div class="q3-box">
+<ul>
 <li><strong>Abwägung</strong>: Dichotomisierung komprimiert die 5 Stufen, liefert aber eine sehr greifbare Kennzahl.</li>
-<li><strong>Stichprobe</strong>: rein deskriptiv, ungewichtet (ohne <code>WTFA_A</code>).</li>
+<li><strong>Stichprobe</strong>: rein deskriptiv, ungewichtet.</li>
 <li><strong>Querschnittsdaten</strong>: Gruppenunterschiede / Zusammenhänge – <strong>keine Kausalität</strong>.</li>
 </ul>
 </div>
-</div></div>
 </section></section>
 <section>
 <section id="forschungsfrage-4" class="title-slide slide level1 center">
@@ -1173,42 +1176,80 @@ Abbildung&nbsp;2: Rangkorrelationskoeffizient nach Spearman je Diagnose
       });
     </script>
     
+
     <script>
+
       // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
       // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
       // slide changes (different for each slide format).
+
       (function () {
+
         // dispatch for htmlwidgets
+
         function fireSlideEnter() {
+
           const event = window.document.createEvent("Event");
+
           event.initEvent("slideenter", true, true);
+
           window.document.dispatchEvent(event);
+
         }
+
+    
 
         function fireSlideChanged(previousSlide, currentSlide) {
+
           fireSlideEnter();
 
+    
+
           // dispatch for shiny
+
           if (window.jQuery) {
+
             if (previousSlide) {
+
               window.jQuery(previousSlide).trigger("hidden");
+
             }
+
             if (currentSlide) {
+
               window.jQuery(currentSlide).trigger("shown");
+
             }
+
           }
+
         }
+
+    
 
         // hookup for slidy
+
         if (window.w3c_slidy) {
+
           window.w3c_slidy.add_observer(function (slide_num) {
+
             // slide_num starts at position 1
+
             fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
           });
+
         }
 
+    
+
       })();
+
     </script>
+
+    
 
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
