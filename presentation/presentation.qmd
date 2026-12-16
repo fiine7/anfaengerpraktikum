@@ -624,9 +624,9 @@ q3_summary <- data.frame(
     "Median (50-%-Quantil)",
     "Quartilsbereich (Q25\u2013Q75)",
     "Anteil \u201eExcellent\u201c",
-    "Anteil \u201eExcellent\u201c / \u201eVery Good\u201c",
+    "Anteil \u201eExcellent\u201c & \u201eVery Good\u201c",
     "Anteil \u201eGood\u201c oder schlechter",
-    "Anteil \u201eFair\u201c / \u201ePoor\u201c"
+    "Anteil \u201eFair\u201c & \u201ePoor\u201c"
   ),
   `Mit ADHS` = c(
     "896",
@@ -661,7 +661,7 @@ q3_summary <- data.frame(
 
 q3_or <- data.frame(
   `Schwellenwert (Dichotomisierung)` = c(
-    "\u201eFair\u201c / \u201ePoor\u201c vs. \u201eGood\u201c\u2013\u201eExcellent\u201c",
+    "\u201eFair\u201c & \u201ePoor\u201c vs. \u201eGood\u201c\u2013\u201eExcellent\u201c",
     "Nicht \u201eExcellent\u201c vs. \u201eExcellent\u201c"
   ),
   `Mit ADHS` = c("5,6 %", "57,4 %"),
@@ -723,7 +723,7 @@ knitr::kable(
 
 ::: {.q3-box}
 
-- **OR-Interpretation**: Die **Chance (im Sinne einer Quote)** ist in der ADHS-Gruppe für *Fair / Poor* etwa **2,8-mal**, für *nicht Excellent* etwa **2,3-mal so hoch** wie ohne ADHS.
+- **OR-Interpretation**: Die **Chance (im Sinne einer Quote)** ist in der ADHS-Gruppe für *"Fair" & "Poor"* etwa **2,8-mal**, für *nicht "Excellent"* etwa **2,3-mal so hoch** wie ohne ADHS.
 
 :::
 
