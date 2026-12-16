@@ -13,6 +13,7 @@ format:
     height: 720
     code-fold: false
     fontsize: 28px
+    embed_resources: true
 execute:
   echo: false
   warning: false
@@ -51,6 +52,9 @@ Das NHIS Child Interview erfasst Gesundheit und soziodemografische Merkmale von 
 * Kinder in den USA
 
 * Erhebungsmethode: Befragung
+
+### 8.360
+Kinder in der Stichprobe
 :::
 ::: {.column width="33%"}
 ### Themen
@@ -96,7 +100,288 @@ Gibt es eine Korrelation zwischen den Diagnosen und dem Bildungsniveau der Elter
 :::
 :::
 
+# Forschungsfrage 1
+
+<small>Bearbeitet von Shuyan Lin</small>
+
+## Wie häufig werden ADHS und andere Entwicklungsstörungen in verschiedenen Alters- und Geschlechtsgruppen berichtet?
+
+```{r}
+#| include: false
+library(ggplot2)
+
+alter <- c("0–1", "2–5", "6–11", "12–17")
+krankheiten <- c("ADHS", "Autismus", "Entwicklungsverzögerung",
+                 "Intellektuelle Beeinträchtigung", "Lernstörung")
+farben <- c("Männlich" = "#3568A8", "Weiblich" = "#A64F79")
+
+stichprobe <- data.frame(
+  Altersgruppe = rep(alter, each = 2),
+  Geschlecht = rep(c("Männlich", "Weiblich"), 4),
+  Anzahl = c(452,454,836,793,1338,1292,1674,1518)
+)
+stichprobe$Altersgruppe <- factor(stichprobe$Altersgruppe, levels = alter)
+stichprobe$Geschlecht <- factor(stichprobe$Geschlecht, levels = names(farben))
+
+resultate <- data.frame(
+  Disorder = rep(krankheiten, each = 8),
+  Altersgruppe = rep(rep(alter, each = 2), 5),
+  Geschlecht = rep(c("Männlich", "Weiblich"), 20),
+  Prozent = c(
+    NA,NA,2.40,0.88,17.51,7.98,21.17,11.62,
+    NA,NA,6.36,2.65,6.89,2.63,5.44,2.11,
+    2.21,2.20,11.72,4.79,10.18,3.79,5.68,3.30,
+    0,0.44,2.39,0.51,2.62,1.39,3.05,1.65,
+    NA,NA,5.52,1.64,11.77,7.43,13.82,8.44
+  )
+)
+resultate$Altersgruppe <- factor(resultate$Altersgruppe, levels = alter)
+resultate$Geschlecht <- factor(resultate$Geschlecht, levels = names(farben))
+
+zusammenhang_long <- data.frame(
+  Disorder = rep(c("ADHS", "Autismus", "Entwicklungs-\nverzögerung",
+                   "Intellektuelle\nBeeinträchtigung", "Lernstörung"), each = 2),
+  Variable = rep(c("Altersgruppe", "Geschlecht"), 5),
+  K = c(0.173,0.120,0.021,0.091,0.064,0.098,0.024,0.051,0.102,0.082)
+)
+zusammenhang_long$Disorder <- factor(zusammenhang_long$Disorder,
+                                    levels = unique(zusammenhang_long$Disorder))
+
+basis <- theme_minimal(base_size = 16) + theme(
+  legend.position = "top",
+  panel.grid.major.x = element_blank(),
+  panel.grid.minor = element_blank(),
+  plot.title = element_text(face = "bold", colour = "#182C40"),
+  axis.text = element_text(colour = "#536477"),
+  plot.margin = margin(8,12,8,8)
+)
+
+diagramm <- function(name, maximum, schritt) {
+  dat <- resultate[resultate$Disorder == name & !is.na(resultate$Prozent), ]
+  ggplot(dat, aes(Altersgruppe, Prozent, fill = Geschlecht)) +
+    geom_col(position = position_dodge(0.85), width = 0.75) +
+    geom_text(aes(label = paste0(formatC(Prozent, digits = 2, format = "f", decimal.mark = ","), " %")),
+              position = position_dodge(0.85), vjust = -0.5, size = 4) +
+    scale_fill_manual(values = farben) +
+    scale_x_discrete(drop = FALSE) +
+    scale_y_continuous(breaks = seq(0, maximum, schritt),
+                       limits = c(0, maximum), expand = expansion(mult = c(0, 0.04))) +
+    labs(title = name, x = "Altersgruppe (Jahre)", y = "Anteil (%)", fill = NULL) +
+    basis
+}
+```
+
+
+## Datenbearbeitung
+
+::::: {.columns}
+:::: {.column width="48%"}
+::: {.callout-note icon=false}
+### Gruppierungsvariablen
+**Alter (AGEP_C)**
+
+- 0–1 Jahre
+- 2–5 Jahre
+- 6–11 Jahre
+- 12–17 Jahre
+
+**Geschlecht (SEX_C)**
+
+- Männlich / Weiblich
+:::
+::::
+:::: {.column width="48%"}
+::: {.callout-note icon=false}
+### Diagnosevariablen
+
+- ADHS (ADHDEV_C)
+- Autismus (ASDEV_C)
+- Lernstörung (LDEV_C)
+- Entwicklungsverzögerung (DDEV_C)
+- Intellektuelle Beeinträchtigung (IDEV1_C)
+:::
+::::
+:::::
+
+## Stichprobe
+
+Absolute Häufigkeiten nach Altersgruppe und Geschlecht
+
+:::: {.columns}
+::: {.column width="68%"}
+```{r}
+#| fig-width: 10
+#| fig-height: 5.3
+#| out-width: "100%"
+ggplot(stichprobe, aes(Altersgruppe, Anzahl, fill = Geschlecht)) +
+  geom_col(position = position_dodge(0.85), width = 0.75) +
+  geom_text(aes(label = Anzahl), position = position_dodge(0.85), vjust = -0.5, size = 4.5) +
+  scale_fill_manual(values = farben) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(x = "Altersgruppe (Jahre)", y = "Anzahl der Kinder", fill = NULL) + basis
+```
+:::
+::: {.column width="30%"}
+### 8.357 Kinder
+mit gültiger Geschlechtsangabe
+
+**4.300 Jungen**
+
+**4.057 Mädchen**
+
+3 Kinder ohne gültige Geschlechtsangabe ausgeschlossen.
+
+Unterschiedliche Gruppengrößen → Vergleich relativer Häufigkeiten.
+:::
+::::
+
+## ADHS und Lernstörung
+
+::: {.callout-note icon=false}
+### Fazit
+Beide Störungen werden in allen untersuchten Altersgruppen ab 2 Jahren bei Jungen häufiger berichtet als bei Mädchen. Die Anteile sind in älteren Gruppen höher.
+:::
+
+:::: {.columns}
+::: {.column width="49%"}
+```{r}
+#| fig-width: 7
+#| fig-height: 4.6
+#| out-width: "100%"
+diagramm("ADHS", 25, 5)
+```
+:::
+::: {.column width="49%"}
+```{r}
+#| fig-width: 7
+#| fig-height: 4.6
+#| out-width: "100%"
+diagramm("Lernstörung", 25, 5)
+```
+:::
+::::
+
+Für Kinder unter 2 Jahren wurden diese Diagnosen nicht erhoben.
+
+## Autismus und Entwicklungsverzögerung
+
+::: {.callout-note icon=false}
+### Fazit
+Autismus zeigt relativ stabile Anteile über die untersuchten Altersgruppen. Entwicklungsverzögerungen werden bei 2–5-Jährigen am häufigsten berichtet.
+:::
+
+:::: {.columns}
+::: {.column width="49%"}
+```{r}
+#| fig-width: 7
+#| fig-height: 4.6
+#| out-width: "100%"
+diagramm("Autismus", 15, 3)
+```
+:::
+::: {.column width="49%"}
+```{r}
+#| fig-width: 7
+#| fig-height: 4.6
+#| out-width: "100%"
+diagramm("Entwicklungsverzögerung", 15, 3)
+```
+:::
+::::
+
+Autismus wurde bei Kindern unter 2 Jahren nicht erhoben.
+
+## Intellektuelle Beeinträchtigung
+
+:::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| fig-width: 9
+#| fig-height: 5.6
+#| out-width: "100%"
+diagramm("Intellektuelle Beeinträchtigung", 5, 1)
+```
+:::
+::: {.column width="33%"}
+### Fazit
+
+- Insgesamt niedrige Anteile.
+- Ab 2 Jahren höhere Anteile bei Jungen.
+- Höhere Anteile in älteren Altersgruppen.
+
+**Achtung:** Andere Skalierung der y-Achse (0–5 %).
+:::
+::::
+
+## Ergänzende Analyse: Stärke der Zusammenhänge
+
+::: {.callout-note icon=false}
+### Fazit
+ADHS weist unter den fünf Störungen den stärksten Zusammenhang sowohl mit der Altersgruppe als auch mit dem Geschlecht auf.
+:::
+
+:::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| fig-width: 10
+#| fig-height: 4.8
+#| out-width: "100%"
+ggplot(zusammenhang_long, aes(Disorder, K, fill = Variable)) +
+  geom_col(position = position_dodge(0.85), width = 0.75) +
+  geom_text(aes(label = formatC(K, digits = 3, format = "f", decimal.mark = ",")),
+            position = position_dodge(0.85), vjust = -0.5, size = 4.5) +
+  scale_fill_manual(values = c("Altersgruppe" = "#3568A8", "Geschlecht" = "#A64F79")) +
+  scale_y_continuous(limits = c(0, 0.20), breaks = seq(0,0.20,0.05)) +
+  labs(x = NULL, y = "Pearsonscher Kontingenzkoeffizient K", fill = NULL) +
+  basis + theme(axis.text.x = element_text(size = 12))
+```
+:::
+::: {.column width="33%"}
+### Zentrale Ergebnisse
+
+**Altersgruppe:** ADHS und Lernstörung zeigen höhere K-Werte für Alter als für Geschlecht.
+
+**Geschlecht:** Bei den übrigen drei Störungen ist K für Geschlecht höher.
+
+**Insgesamt:** Eher schwache Zusammenhänge.
+:::
+::::
+
+Theoretischer Maximalwert: K = 0,707 · Ungewichtete Auswertung, 2–17 Jahre · Unadjustierte Zusammenhänge
+
+## Fazit und Limitationen
+
+::::: {.columns}
+:::: {.column width="48%"}
+::: {.callout-note icon=false}
+### Zentrale Ergebnisse
+**Geschlecht:** Ab 2 Jahren liegen die Anteile bei Jungen für alle fünf Störungen höher.
+
+**Alter:** ADHS und Lernstörung werden in älteren Gruppen häufiger berichtet.
+
+**Zusammenhang:** ADHS zeigt die höchsten K-Werte; insgesamt eher schwache Zusammenhänge.
+:::
+::::
+:::: {.column width="48%"}
+::: {.callout-warning icon=false}
+### Limitationen
+
+- Querschnittsdaten; keine kausalen Aussagen
+- Jemals berichtete Diagnosen
+- Ungewichtete Stichprobenanteile
+- Unterschiedliche Altersgrenzen
+- Fehlende Werte
+- Keine Adjustierung der Zusammenhänge
+:::
+::::
+:::::
+
+
+
+
 # Forschungsfrage 2
+
+<small>Bearbeitet von Josefine Perreiter</small>
 
 ## Welche Störungen treten häufig gemeinsam auf, wie etwa ADHS und Lernstörungen?
 
@@ -326,6 +611,265 @@ von ihnen haben auch eine Lernstörung
 * Bei bspw. Autismus und ADHS ohnehin lebenslange Diagnose, während Entwicklungsverzögerungen temporär sein können
 
 
+# Forschungsfrage 3
+<small>Bearbeitet von Jiaye Gao</small>
+
+```{r setup-q3, include=FALSE}
+library(knitr)
+
+
+q3_summary <- data.frame(
+  Kennzahl = c(
+    "Fallzahl (n)",
+    "Median (50-%-Quantil)",
+    "Quartilsbereich (Q25\u2013Q75)",
+    "Anteil \u201eExcellent\u201c",
+    "Anteil \u201eExcellent\u201c / \u201eVery Good\u201c",
+    "Anteil \u201eGood\u201c oder schlechter",
+    "Anteil \u201eFair\u201c / \u201ePoor\u201c"
+  ),
+  `Mit ADHS` = c(
+    "896",
+    "Very Good",
+    "Excellent bis Good",
+    "42,6 %",
+    "74,1 %",
+    "25,9 %",
+    "5,6 %"
+  ),
+  `Ohne ADHS` = c(
+    "6.547",
+    "Excellent",
+    "Excellent bis Very Good",
+    "63,4 %",
+    "86,7 %",
+    "13,3 %",
+    "2,1 %"
+  ),
+  `Differenz (PP)` = c(
+    "\u2014",
+    "\u22121 Stufe",
+    "Q75: \u22121 Stufe",
+    "\u221220,8",
+    "\u221212,6",
+    "+12,6",
+    "+3,5"
+  ),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+q3_or <- data.frame(
+  `Schwellenwert (Dichotomisierung)` = c(
+    "\u201eFair\u201c / \u201ePoor\u201c vs. \u201eGood\u201c\u2013\u201eExcellent\u201c",
+    "Nicht \u201eExcellent\u201c vs. \u201eExcellent\u201c"
+  ),
+  `Mit ADHS` = c("5,6 %", "57,4 %"),
+  `Ohne ADHS` = c("2,1 %", "36,6 %"),
+  `Deskriptives OR` = c("ca. 2,8 (2,77)", "ca. 2,3 (2,33)"),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+```
+
+
+
+## Allgemeiner Gesundheitszustand nach ADHS-Status
+
+:::: {.columns .q3-cols}
+
+::: {.column .q3-fig width="68%"}
+![Gruppiertes Balkendiagramm der relativen Häufigkeiten des allgemeinen Gesundheitszustands bei Kindern mit und ohne ADHS](presentation_plots/Presentation_Q3_Gesundheitszustand_ADHS_grouped.png){width="100%"}
+
+:::
+
+::: {.column .q3-side width="32%"}
+**Datenbasis (NHIS 2024, ungewichtet)**
+
+* Kinder 2–17 Jahre (*N* = 7.443)
+* Mit ADHS: *n* = 896 | Ohne ADHS: *n* = 6.547
+
+**Zentrale Beobachtungen**
+
+* Mehrheit gut+: **74,1 %** vs. **86,7 %** (*Excellent / Very Good*)
+* **„Excellent“**: **−20,8 Prozentpunkte** bei ADHS (42,6 % vs. 63,4 %)
+* **„Very Good“ bis „Poor“**: durchgängig höhere Anteile mit ADHS (*Good*: **20,3 %** vs. **11,2 %**)
+* **„Good“ oder schlechter**: **25,9 %** vs. **13,3 %** (knapp doppelt so hoch)
+* **Zusätzlich (ordinal)**: Median *Very Good* vs. *Excellent*; 75-%-Quantil *Good* vs. *Very Good*
+:::
+
+::::
+
+## Deskriptive Kennzahlen, Odds Ratios und Einordnung
+
+::::: {.columns}
+
+:::: {.column .q3-left width="56%"}
+
+```{r q3-table-summary, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::kable(
+  q3_summary,
+  caption = "Ordinale Kennzahlen und Anteile (NHIS 2024, 2\u201317 Jahre; PP = Prozentpunkte)",
+  format = "html",
+  align = c("l", "c", "c", "c"),
+  table.attr = 'class="q3-table"'
+)
+
+```
+
+::::
+
+:::: {.column .q3-right width="44%"}
+
+```{r q3-table-or, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::kable(
+  q3_or,
+  caption = "Deskriptive Odds Ratios nach Schwellenwert",
+  format = "html",
+  align = c("l", "c", "c", "c"),
+  table.attr = 'class="q3-table"'
+)
+
+```
+
+::: {.q3-box}
+**Einordnung & methodische Grenzen**
+
+* **OR-Interpretation**: Die **Chance (im Sinne einer Quote)** ist in der ADHS-Gruppe für *Fair / Poor* etwa **2,8-mal**, für *nicht Excellent* etwa **2,3-mal so hoch** wie ohne ADHS.
+* **Abwägung**: Dichotomisierung komprimiert die 5 Stufen, liefert aber eine sehr greifbare Kennzahl.
+* **Stichprobe**: rein deskriptiv, ungewichtet (ohne `WTFA_A`).
+* **Querschnittsdaten**: Gruppenunterschiede / Zusammenhänge – **keine Kausalität**.
+:::
+::::
+
+:::::
+
+
+
+
+# Forschungsfrage 4 
+<small>Bearbeitet von Shijie Gao</small>
+
+## Hängen ADHS, Autismus, Entwicklungsverzögerung, Lernstörung und intellektuelle Beeinträchtigung mit dem Bildungsabschluss der Eltern zusammen?
+
+## Daten und Vorgehen
+Wir betrachten Kinder von 2 bis 17 Jahren, weil ADHS, Autismus und Lernstörung nur in dieser Altersgruppe erfragt wurden. Die Bildung ist der höchste Abschluss der Erwachsenen in der Familie,
+zusammengefasst zu fünf Gruppen. 
+
+
+```{r}
+#| label: data-preparation
+child_data <- read.csv("../data/child24.csv")
+child_data <- child_data[child_data$AGEP_C >= 2 & child_data$AGEP_C <= 17, ]
+child_data$education_group <- cut(child_data$MAXEDUCP_C, breaks = c(-1, 3, 4, 7, 8, 10),
+labels = c("Kein HS-Abschluss", "High School", "College/Associate", "Bachelor", "Master/Promotion"))
+recode_yes_no <- function(x) ifelse(x == 1, 1, ifelse(x == 2, 0, NA))
+child_data$adhd         <- recode_yes_no(child_data$ADHDEV_C)
+child_data$autism       <- recode_yes_no(child_data$ASDEV_C)
+child_data$dev_delay    <- recode_yes_no(child_data$DDEV_C)
+child_data$learning_dis <- recode_yes_no(child_data$LDEV_C)
+child_data$intell_dis   <- recode_yes_no(child_data$IDEV1_C)
+disorder_vars   <- c("adhd", "autism", "dev_delay", "learning_dis", "intell_dis")
+disorder_labels <- c("ADHS", "Autismus", "Entwicklungsverzögerung", "Lernstörung", "Intellektuelle Beeinträchtigung")
+disorder_colors <- c("#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00")
+education_labels <- c("Kein HS-\nAbschluss", "High\nSchool", "College/\nAssociate", "Bachelor", "Master/\nPromotion")
+format_de <- function(x, digits = 1) format(round(x, digits), nsmall = digits, decimal.mark = ",")
+```
+
+
+## Anteil mit Diagnose je Bildungsgruppe
+
+```{r}
+#| label: prevalence
+prevalence_table <- sapply(disorder_vars, function(v)
+prop.table(table(child_data$education_group, child_data[[v]]), 1)[, "1"] * 100)
+prevalence_output <- round(prevalence_table, 1)
+colnames(prevalence_output) <- disorder_labels
+knitr::kable(prevalence_output, caption = "Anteil mit Diagnose in %")
+```
+
+# Anteil der Kinder mit Diagnose nach Bildung der Eltern
+
+```{r}
+#| label: fig-prevalence
+#| fig-width: 8
+#| fig-height: 5
+par(mar = c(5, 4, 4, 13))
+matplot(prevalence_table, type = "b", pch = 19, lty = 1, lwd = 2, col = disorder_colors,
+xaxt = "n", ylim = c(0, 15), xlab = "Bildung der Eltern",
+ylab = "Anteil mit Diagnose (%)", main = "Diagnosen nach Bildung der Eltern")
+axis(1, at = 1:5, labels = education_labels, cex.axis = 0.7, padj = 0.5)
+legend(x = 5.3, y = 15, legend = disorder_labels, col = disorder_colors, lwd = 2,
+pch = 19, cex = 0.75, bty = "n", xpd = TRUE)
+par(mar = c(5, 4, 4, 2))
+```
+
+Am deutlichsten ist das Muster bei der Lernstörung: In der Gruppe ohne
+High-School-Abschluss haben `r format_de(prevalence_table[1, "learning_dis"])`&nbsp;%
+der Kinder diese Diagnose, in der Gruppe Master/Promotion
+`r format_de(prevalence_table[5, "learning_dis"])`&nbsp;%. Bei ADHS gibt es keinen
+einheitlichen Trend: Der höchste Anteil liegt mit
+`r format_de(prevalence_table[3, "adhd"])`&nbsp;% in der mittleren Gruppe
+College/Associate.
+
+## Zusammenhang: Rangkorrelation nach Spearman
+
+Die Bildung ist ein ordinales Merkmal. Der Rangkorrelationskoeffizient nach
+Spearman nutzt die Reihenfolge der Bildungsgruppen und zeigt auch die Richtung
+des Zusammenhangs. Ein negativer Wert bedeutet: Je höher die Bildung, desto
+seltener die Diagnose.
+
+```{r}
+#| label: spearman
+spearman_values <- sapply(disorder_vars, function(v)
+cor(as.numeric(child_data$education_group), child_data[[v]],
+method = "spearman", use = "complete.obs"))
+spearman_output <- data.frame(Diagnose = disorder_labels, Spearman = round(spearman_values, 3))
+knitr::kable(spearman_output, row.names = FALSE, caption = "Rangkorrelation zwischen Bildung der Eltern und Diagnose")
+```
+```{r}
+#| label: fig-spearman
+#| fig-cap: "Rangkorrelationskoeffizient nach Spearman je Diagnose"
+#| fig-width: 8
+#| fig-height: 5
+par(mar = c(5, 12, 4, 2))
+bar_positions <- barplot(sort(spearman_values),
+names.arg = disorder_labels[order(spearman_values)],
+horiz = TRUE, las = 1, col = disorder_colors[order(spearman_values)],
+xlim = c(-1, 1), cex.names = 0.7,
+xlab = "Rangkorrelationskoeffizient nach Spearman",
+main = "Zusammenhang mit der Bildung der Eltern")
+abline(v = 0)
+text(sort(spearman_values), bar_positions, labels = round(sort(spearman_values), 3),
+pos = ifelse(sort(spearman_values) < 0, 2, 4), cex = 0.75)
+par(mar = c(5, 4, 4, 2))
+```
+
+Alle Werte liegen zwischen `r format_de(min(spearman_values), 3)` und
+`r format_de(max(spearman_values), 3)`, also sehr nahe bei 0. Spearman misst nur
+monotone Zusammenhänge. Bei ADHS liegt der höchste Anteil in der mittleren
+Bildungsgruppe, deshalb ist der Wert fast 0.
+
+## Fazit
+
+- Lernstörung: seltener bei höherer Bildung
+  (`r format_de(prevalence_table[1, "learning_dis"])`&nbsp;% vs.
+  `r format_de(prevalence_table[5, "learning_dis"])`&nbsp;%)
+- ADHS: kein einheitlicher Trend
+- Alle Zusammenhänge sind schwach
+
+## Einschränkungen
+
+- Wir messen Diagnosen, nicht die tatsächliche Häufigkeit. Ob ein Kind
+  diagnostiziert wird, hängt auch vom Zugang zu Ärzten ab.
+- Die Bildung ist der höchste Abschluss in der Familie, nicht zwingend der Eltern.
+- Es handelt sich um Beobachtungsdaten, daher ist keine Kausalaussage möglich.
+- Wie vorgegeben wurden keine Gewichte verwendet. Die Anteile gelten für die
+  Stichprobe.
+
+
+
 
 
 ## Vielen Dank für die Aufmerksamkeit
@@ -338,6 +882,6 @@ von ihnen haben auch eine Lernstörung
 :::{style = "height: 100px;"}
 :::
 
- Shijie Gao, Jiaye Gao, Shuyan Lin, Josefine Perreiter · München · NHIS Child Interview
+ Shijie Gao, Jiaye Gao, Shuyan Lin, Josefine Perreiter · München 
 
 
