@@ -693,7 +693,6 @@ q3_or <- data.frame(
 * **„Excellent“**: **−20,8 Prozentpunkte** bei ADHS (42,6 % vs. 63,4 %)
 * **„Very Good“ bis „Poor“**: durchgängig höhere Anteile mit ADHS (*Good*: **20,3 %** vs. **11,2 %**)
 * **„Good“ oder schlechter**: **25,9 %** vs. **13,3 %** (knapp doppelt so hoch)
-* **Zusätzlich (ordinal)**: Median *Very Good* vs. *Excellent*; 75-%-Quantil *Good* vs. *Very Good*
 :::
 
 ::::
