@@ -685,10 +685,7 @@ q3_or <- data.frame(
 :::
 
 ::: {.column .q3-side width="32%"}
-**Datenbasis (NHIS 2024, ungewichtet)**
 
-* Kinder 2–17 Jahre (*N* = 7.443)
-* Mit ADHS: *n* = 896 | Ohne ADHS: *n* = 6.547
 
 **Zentrale Beobachtungen**
 
@@ -700,12 +697,7 @@ q3_or <- data.frame(
 :::
 
 ::::
-
-## Deskriptive Kennzahlen, Odds Ratios und Einordnung
-
-::::: {.columns}
-
-:::: {.column .q3-left width="56%"}
+## Deskriptive Kennzahlen
 
 ```{r q3-table-summary, echo=FALSE, message=FALSE, warning=FALSE}
 knitr::kable(
@@ -715,12 +707,9 @@ knitr::kable(
   align = c("l", "c", "c", "c"),
   table.attr = 'class="q3-table"'
 )
-
 ```
 
-::::
-
-:::: {.column .q3-right width="44%"}
+## Deskriptive Odds Ratios
 
 ```{r q3-table-or, echo=FALSE, message=FALSE, warning=FALSE}
 knitr::kable(
@@ -730,20 +719,23 @@ knitr::kable(
   align = c("l", "c", "c", "c"),
   table.attr = 'class="q3-table"'
 )
-
 ```
 
 ::: {.q3-box}
-**Einordnung & methodische Grenzen**
 
-* **OR-Interpretation**: Die **Chance (im Sinne einer Quote)** ist in der ADHS-Gruppe für *Fair / Poor* etwa **2,8-mal**, für *nicht Excellent* etwa **2,3-mal so hoch** wie ohne ADHS.
-* **Abwägung**: Dichotomisierung komprimiert die 5 Stufen, liefert aber eine sehr greifbare Kennzahl.
-* **Stichprobe**: rein deskriptiv, ungewichtet (ohne `WTFA_A`).
-* **Querschnittsdaten**: Gruppenunterschiede / Zusammenhänge – **keine Kausalität**.
+- **OR-Interpretation**: Die **Chance (im Sinne einer Quote)** ist in der ADHS-Gruppe für *Fair / Poor* etwa **2,8-mal**, für *nicht Excellent* etwa **2,3-mal so hoch** wie ohne ADHS.
+
 :::
-::::
 
-:::::
+## Einordnung & methodische Grenzen
+
+::: {.q3-box}
+
+- **Abwägung**: Dichotomisierung komprimiert die 5 Stufen, liefert aber eine sehr greifbare Kennzahl.
+- **Stichprobe**: rein deskriptiv, ungewichtet.
+- **Querschnittsdaten**: Gruppenunterschiede / Zusammenhänge – **keine Kausalität**.
+
+:::
 
 
 
