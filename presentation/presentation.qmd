@@ -691,7 +691,7 @@ q3_or <- data.frame(
 
 **Basis:** N = **7443** (Kinder 2–17 Jahre)
 
-- **Mehrheit gut+**: **74,1 %** vs. **86,7 %** (*Excellent / Very Good*)
+- **Mehrheit "gut+"**: **74,1 %** vs. **86,7 %** (*Excellent& Very Good*)
 
 - **„Excellent“**: Bei ADHS um **20,8 Prozentpunkte niedriger**    (42,6 % vs. 63,4 %)
 
