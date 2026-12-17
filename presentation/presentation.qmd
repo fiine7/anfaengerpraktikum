@@ -689,10 +689,15 @@ q3_or <- data.frame(
 
 **Zentrale Beobachtungen**
 
-* Mehrheit gut+: **74,1 %** vs. **86,7 %** (*Excellent / Very Good*)
-* **„Excellent“**: **−20,8 Prozentpunkte** bei ADHS (42,6 % vs. 63,4 %)
-* **„Very Good“ bis „Poor“**: durchgängig höhere Anteile mit ADHS (*Good*: **20,3 %** vs. **11,2 %**)
-* **„Good“ oder schlechter**: **25,9 %** vs. **13,3 %** (knapp doppelt so hoch)
+**Basis:** N = **7443** (Kinder 2–17 Jahre)
+
+- **Mehrheit gut+**: **74,1 %** vs. **86,7 %** (*Excellent / Very Good*)
+
+- **„Excellent“**: **−20,8 Prozentpunkte** bei ADHS (42,6 % vs. 63,4 %)
+
+- **„Very Good“ bis „Poor“**: durchgängig höhere Anteile mit ADHS (*Good*: **20,3 %** vs. **11,2 %**)
+
+- **„Good“ oder schlechter**: **25,9 %** vs. **13,3 %** (knapp doppelt so hoch)
 :::
 
 ::::
